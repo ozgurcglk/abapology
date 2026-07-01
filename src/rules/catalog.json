@@ -1,0 +1,86 @@
+[
+  {
+    "id": "ABAP-SEC-001",
+    "title": "Dynamic WHERE clause may allow SQL injection",
+    "severity": "high",
+    "category": "injection",
+    "cwe": "CWE-89"
+  },
+  {
+    "id": "ABAP-SEC-002",
+    "title": "Native SQL EXEC SQL usage",
+    "severity": "high",
+    "category": "injection",
+    "cwe": "CWE-89"
+  },
+  {
+    "id": "ABAP-SEC-003",
+    "title": "Critical table access without nearby AUTHORITY-CHECK",
+    "severity": "high",
+    "category": "authorization",
+    "cwe": "CWE-862"
+  },
+  {
+    "id": "ABAP-SEC-004",
+    "title": "Hardcoded credential candidate",
+    "severity": "critical",
+    "category": "secret",
+    "cwe": "CWE-798"
+  },
+  {
+    "id": "ABAP-SEC-005",
+    "title": "CALL TRANSACTION without authority check",
+    "severity": "high",
+    "category": "authorization",
+    "cwe": "CWE-862"
+  },
+  {
+    "id": "ABAP-SEC-006",
+    "title": "OPEN DATASET path should be reviewed",
+    "severity": "medium",
+    "category": "file-io",
+    "cwe": "CWE-22"
+  },
+  {
+    "id": "ABAP-SEC-007",
+    "title": "Dynamic code generation or report insertion",
+    "severity": "critical",
+    "category": "code-injection",
+    "cwe": "CWE-94"
+  },
+  {
+    "id": "ABAP-SEC-008",
+    "title": "Dynamic RFC destination should be reviewed",
+    "severity": "medium",
+    "category": "rfc",
+    "cwe": "CWE-284"
+  },
+  {
+    "id": "ABAP-SEC-009",
+    "title": "CALL TRANSFORMATION XML processing should be reviewed",
+    "severity": "medium",
+    "category": "xml",
+    "cwe": "CWE-611"
+  },
+  {
+    "id": "ABAP-SEC-010",
+    "title": "MESSAGE may expose unsanitized user input",
+    "severity": "low",
+    "category": "xss",
+    "cwe": "CWE-79"
+  },
+  {
+    "id": "ABAP-SEC-011",
+    "title": "Empty or weak CATCH block",
+    "severity": "low",
+    "category": "error-handling",
+    "cwe": "CWE-391"
+  },
+  {
+    "id": "ABAP-SEC-012",
+    "title": "Cross-client access with CLIENT SPECIFIED",
+    "severity": "medium",
+    "category": "authorization",
+    "cwe": "CWE-284"
+  }
+]

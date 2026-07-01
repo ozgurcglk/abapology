@@ -1,0 +1,4 @@
+{
+    "abapfs.subagents.enabled": false,
+    "abapfs.mcpServer.autoStart": false
+}

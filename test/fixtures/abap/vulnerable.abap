@@ -1,0 +1,29 @@
+REPORT zabapology_vulnerable.
+
+DATA password TYPE string VALUE 'secret123'.
+DATA lv_where TYPE string.
+
+SELECT * FROM usr02 WHERE (lv_where) INTO TABLE @DATA(lt_usr02).
+
+EXEC SQL.
+  SELECT * FROM USR02
+ENDEXEC.
+
+CALL TRANSACTION 'SU01' WITHOUT AUTHORITY-CHECK.
+
+OPEN DATASET lv_path FOR INPUT IN TEXT MODE ENCODING DEFAULT.
+
+INSERT REPORT lv_report FROM lt_source.
+
+CALL FUNCTION 'RFC_PING' DESTINATION (lv_dest).
+
+CALL TRANSFORMATION id SOURCE XML lv_xml RESULT root = DATA(lv_root).
+
+MESSAGE lv_input TYPE 'E'.
+
+TRY.
+  DATA(lv_value) = 'x'.
+CATCH cx_root.
+ENDTRY.
+
+SELECT * FROM mara CLIENT SPECIFIED INTO TABLE @DATA(lt_mara).

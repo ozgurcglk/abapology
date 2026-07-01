@@ -1,0 +1,16 @@
+{
+  "abapology.commands.scanActiveEditor": "Aktif ABAP Dosyasını Tara",
+  "abapology.commands.scanResource": "Abapology ile Tara",
+  "abapology.commands.openFindingsPanel": "Bulgu Panelini Aç",
+  "abapology.commands.explainFinding": "Bulguyu Copilot ile Açıkla",
+  "abapology.commands.pickLanguageModel": "Dil Modeli Seç",
+  "abapology.configuration.model": "İsteğe bağlı dil modeli kimliği (id, family veya görünen ad). Boş bırakılırsa varsayılan Copilot modeli kullanılır. 'Abapology: Pick Language Model' komutuyla kurulu modeller arasından seçim yapın.",
+  "abapology.configuration.enabledRules": "Etkinleştirilecek ABAP güvenlik kural ID'leri. Boşsa tüm yerleşik kurallar etkin olur.",
+  "abapology.configuration.llmEnrichment": "Copilot LLM kullanımını kontrol eder. 'off' modunda LLM çağrısı yapılmaz.",
+  "abapology.configuration.maxFileSizeKb": "Taranacak maksimum ABAP dosya boyutu, KB. Daha büyük dosyalar atlanır.",
+  "abapology.configuration.llmTimeoutSeconds": "Bulgu başı LLM zenginleştirme ve açıklama çağrıları için timeout (saniye).",
+  "abapology.configuration.llmExtraTimeoutSeconds": "'findings-and-extra' modunda tüm dosya LLM ekstra-bulgu çağrısı için timeout (saniye).",
+  "abapology.configuration.reviewProfile": "LLM inceleme profili: 'full', 'security', 'bestPractice', 'logic' veya her tarama için sormak üzere 'ask'.",
+  "abapology.configuration.maxContextDigestKb": "Ek bağlam olarak gönderilen proje özetinin en fazla boyutu (KB). İncelenen dosyaların kaynağı bu bütçeyle asla kesilmez.",
+  "abapology.configuration.crossFileReview": "Etkinken çoklu seçilen dosyalar tek LLM çağrısında birlikte incelenir; böylece çağıran tarafındaki AUTHORITY-CHECK gibi çapraz dosya bağlamı görünür kalır."
+}

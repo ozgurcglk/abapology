@@ -1,0 +1,16 @@
+{
+  "abapology.commands.scanActiveEditor": "Scan Active ABAP File",
+  "abapology.commands.scanResource": "Scan with Abapology",
+  "abapology.commands.openFindingsPanel": "Open Findings Panel",
+  "abapology.commands.explainFinding": "Explain Finding with Copilot",
+  "abapology.commands.pickLanguageModel": "Pick Language Model",
+  "abapology.configuration.model": "Optional language model identifier (id, family, or display name). Leave empty to use the default Copilot model. Use 'Abapology: Pick Language Model' to choose from installed models.",
+  "abapology.configuration.enabledRules": "ABAP security rule IDs to enable. Empty means all built-in rules are enabled.",
+  "abapology.configuration.llmEnrichment": "Controls Copilot LLM usage. 'off' makes no LLM calls.",
+  "abapology.configuration.maxFileSizeKb": "Maximum ABAP file size to scan, in KB. Larger files are skipped.",
+  "abapology.configuration.llmTimeoutSeconds": "Timeout (seconds) for per-finding LLM enrichment and explanation calls.",
+  "abapology.configuration.llmExtraTimeoutSeconds": "Timeout (seconds) for the whole-file LLM extra-findings call in 'findings-and-extra' mode.",
+  "abapology.configuration.reviewProfile": "LLM review profile: 'full', 'security', 'bestPractice', 'logic', or 'ask' to pick per scan.",
+  "abapology.configuration.maxContextDigestKb": "Maximum size (KB) of the cross-file project digest sent as extra context. Reviewed file source is never truncated by this budget.",
+  "abapology.configuration.crossFileReview": "When enabled, multiple selected files are reviewed in a single LLM call so cross-file context (e.g. AUTHORITY-CHECK in a caller) is visible."
+}

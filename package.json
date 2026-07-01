@@ -1,0 +1,190 @@
+{
+  "name": "abapology",
+  "displayName": "Abapology",
+  "description": "ABAP security and code review scanning for VS Code with built-in rules and optional Copilot LLM enrichment.",
+  "version": "0.1.0",
+  "publisher": "ozgurcglk",
+  "private": false,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "abap",
+    "sap",
+    "security",
+    "sast",
+    "copilot",
+    "code review"
+  ],
+  "galleryBanner": {
+    "color": "#1f2933",
+    "theme": "dark"
+  },
+  "main": "./dist/src/extension.js",
+  "activationEvents": [
+    "onLanguage:abap"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "abapology.scanActiveEditor",
+        "title": "%abapology.commands.scanActiveEditor%",
+        "category": "Abapology",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "abapology.scanResource",
+        "title": "%abapology.commands.scanResource%",
+        "category": "Abapology",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "abapology.openFindingsPanel",
+        "title": "%abapology.commands.openFindingsPanel%",
+        "category": "Abapology"
+      },
+      {
+        "command": "abapology.explainFinding",
+        "title": "%abapology.commands.explainFinding%",
+        "category": "Abapology"
+      },
+      {
+        "command": "abapology.pickLanguageModel",
+        "title": "%abapology.commands.pickLanguageModel%",
+        "category": "Abapology"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "abapology.scanActiveEditor",
+          "when": "resourceLangId == abap",
+          "group": "navigation@100"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "abapology.scanResource",
+          "when": "resourceLangId == abap || explorerResourceIsFolder",
+          "group": "navigation@100"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "abapology.scanActiveEditor",
+          "when": "resourceLangId == abap"
+        },
+        {
+          "command": "abapology.scanResource"
+        },
+        {
+          "command": "abapology.openFindingsPanel"
+        },
+        {
+          "command": "abapology.pickLanguageModel"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Abapology",
+      "properties": {
+        "abapology.model": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%abapology.configuration.model%"
+        },
+        "abapology.enabledRules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "%abapology.configuration.enabledRules%"
+        },
+        "abapology.llmEnrichment": {
+          "type": "string",
+          "enum": [
+            "off",
+            "findings-only",
+            "findings-and-extra"
+          ],
+          "default": "off",
+          "markdownDescription": "%abapology.configuration.llmEnrichment%"
+        },
+        "abapology.maxFileSizeKb": {
+          "type": "number",
+          "default": 512,
+          "minimum": 1,
+          "maximum": 4096,
+          "markdownDescription": "%abapology.configuration.maxFileSizeKb%"
+        },
+        "abapology.llmTimeoutSeconds": {
+          "type": "number",
+          "default": 60,
+          "minimum": 5,
+          "maximum": 600,
+          "markdownDescription": "%abapology.configuration.llmTimeoutSeconds%"
+        },
+        "abapology.llmExtraTimeoutSeconds": {
+          "type": "number",
+          "default": 180,
+          "minimum": 10,
+          "maximum": 900,
+          "markdownDescription": "%abapology.configuration.llmExtraTimeoutSeconds%"
+        },
+        "abapology.reviewProfile": {
+          "type": "string",
+          "enum": [
+            "ask",
+            "full",
+            "security",
+            "bestPractice",
+            "logic"
+          ],
+          "default": "full",
+          "markdownDescription": "%abapology.configuration.reviewProfile%"
+        },
+        "abapology.maxContextDigestKb": {
+          "type": "number",
+          "default": 64,
+          "minimum": 1,
+          "maximum": 1024,
+          "markdownDescription": "%abapology.configuration.maxContextDigestKb%"
+        },
+        "abapology.crossFileReview": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%abapology.configuration.crossFileReview%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src test --ext ts",
+    "test": "npm run compile && node ./dist/test/runTest.js",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "ignore": "^7.0.5",
+    "zod": "^3.25.67"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.15.33",
+    "@types/vscode": "^1.101.0",
+    "@typescript-eslint/eslint-plugin": "^8.35.1",
+    "@typescript-eslint/parser": "^8.35.1",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.6.0",
+    "eslint": "^9.30.0",
+    "mocha": "^11.7.6",
+    "typescript": "^5.8.3"
+  }
+}
